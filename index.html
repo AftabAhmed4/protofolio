@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Full Stack Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-VK7znsa87xB3VswREBJTqBBg+vTzNHlqXXGYsfIJvFoducw+B88kYseCT5jaxu8xQwJZ67e9sT2d9W4y3yZlIg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+    body { background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%); }
+    .hero-bg { background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(147, 51, 234, 0.15) 0%, transparent 50%), radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.15) 0%, transparent 50%); }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .animate-fade-in { animation: fadeIn 1s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+
+<body class="bg-gray-950 text-white">
+
+<!-- NAVBAR -->
+<header class="fixed w-full top-0 bg-black/70 backdrop-blur-lg border-b border-gray-800/50 z-50">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+
+    <!-- Logo -->
+    <h1 class="font-bold text-xl text-blue-400">DevPortfolio</h1>
+
+    <!-- Desktop Menu -->
+    <nav class="hidden md:flex space-x-8 text-sm font-medium">
+      <a href="#home" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2"> Home</a>
+      <a href="#about" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2"> About</a>
+      <a href="#skills" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2"> Skills</a>
+      <a href="#projects" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2"> Projects</a>
+      <a href="#contact" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2"> Contact</a>
+    </nav>
+
+    <!-- Mobile Button -->
+    <button id="menuBtn" class="md:hidden text-2xl text-blue-400 hover:text-blue-300 transition-colors">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-black/95 backdrop-blur-lg border-t border-gray-800/50">
+    <div class="px-6 py-6 space-y-4 flex flex-col">
+      <a href="#home" class="px-4 py-3 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-3 text-blue-400">
+        <i class="fa-solid fa-house"></i> Home
+      </a>
+      <a href="#about" class="px-4 py-3 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-3 text-blue-400">
+        <i class="fa-solid fa-user"></i> About
+      </a>
+      <a href="#skills" class="px-4 py-3 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-3 text-blue-400">
+        <i class="fa-solid fa-lightbulb"></i> Skills
+      </a>
+      <a href="#projects" class="px-4 py-3 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-3 text-blue-400">
+        <i class="fa-solid fa-folder-open"></i> Projects
+      </a>
+      <a href="#contact" class="px-4 py-3 rounded-lg bg-blue-600/80 hover:bg-blue-700/80 transition-all duration-300 flex items-center gap-3 font-semibold">
+        <i class="fa-solid fa-paper-plane"></i> Contact
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="min-h-screen flex items-center hero-bg px-4 md:px-6 relative overflow-hidden py-16 md:py-0">
+
+  <div class="absolute inset-0 bg-gradient-to-br from-black/50 via-transparent to-black/50"></div>
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center relative z-10">
+
+    <!-- LEFT -->
+    <div class="animate-fade-in text-center md:text-left">
+
+      <p class="text-blue-400 uppercase tracking-widest text-sm font-medium mb-6">
+        Available for Freelance Work
+      </p>
+
+      <h1 class="text-4xl md:text-7xl font-bold leading-tight bg-gradient-to-r from-white via-blue-200 to-blue-400 bg-clip-text text-transparent">
+        I'm a <span class="text-blue-400">Full Stack Developer</span>
+      </h1>
+
+      <h2 class="text-lg md:text-2xl mt-6 text-gray-300 font-light">
+        <span id="typewriter" class="border-r-2 border-blue-400 pr-2 animate-pulse"></span>
+      </h2>
+
+      <p class="text-gray-400 mt-8 leading-8 text-base md:text-lg">
+        I build scalable full-stack apps, dashboards, and modern web platforms using Next.js, Node.js, and Tailwind CSS.
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+        <a href="#projects" class="px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-xl transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 text-center inline-flex items-center justify-center gap-2">
+          <i class="fa-solid fa-briefcase"></i> View Work
+        </a>
+
+        <a href="#contact" class="px-6 md:px-8 py-3 md:py-4 border-2 border-blue-400 hover:border-blue-300 text-blue-400 hover:text-blue-300 rounded-xl transition-all duration-300 font-semibold hover:bg-blue-400/10 text-center inline-flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> Hire Me
+        </a>
+      </div>
+
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="flex justify-center relative mt-8 md:mt-0">
+
+      <div class="absolute w-[350px] h-[350px] md:w-[550px] md:h-[550px] bg-gradient-to-r from-blue-600/20 to-purple-600/20 blur-3xl rounded-full animate-pulse"></div>
+
+      <div class="relative p-4 md:p-6">
+
+        <img
+          src="https://static.vecteezy.com/system/resources/thumbnails/054/654/909/small/a-professional-young-man-with-neatly-styled-hair-wearing-a-light-blue-shirt-standing-with-arms-crossed-and-smiling-warmly-isolated-on-transparent-background-png.png"
+          class="w-[280px] md:w-[550px] lg:w-[600px] object-contain drop-shadow-2xl filter brightness-110"
+          alt="Developer"
+        />
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-32 px-6 max-w-6xl mx-auto">
+
+  <h2 class="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+    About Me
+  </h2>
+
+  <div id="aboutBox" class="opacity-0 translate-y-10 transition-all duration-1000 ease-out bg-gray-900/30 border border-gray-800/50 rounded-3xl p-10 shadow-2xl backdrop-blur-sm">
+
+    <p class="text-gray-300 leading-8 text-lg">
+
+      I am a <span class="text-blue-400 font-semibold text-xl">Full Stack Developer</span> with a strong passion for building modern, scalable, and high-performance web applications that solve real-world problems. I enjoy turning complex ideas into clean, efficient, and user-friendly digital products that deliver great user experiences and strong technical performance.
+
+      <br><br>
+
+      My core expertise lies in working with <span class="text-blue-400 font-medium">Next.js, Node.js, Express, MySQL, and MongoDB</span>, where I build both frontend interfaces and backend systems with a focus on scalability, security, and maintainability. I specialize in designing RESTful APIs, authentication systems (including JWT-based security), and database architecture that supports large-scale applications.
+
+      <br><br>
+
+      On the frontend side, I create responsive and interactive user interfaces using modern technologies like Next.js and Tailwind CSS, ensuring smooth performance, clean UI design, and mobile-first responsiveness.
+
+      <br><br>
+
+      On the backend side, I focus on building strong server-side logic using Node.js and Express, managing databases efficiently with MySQL and MongoDB, and ensuring secure data handling and optimization.
+
+      <br><br>
+
+      I continuously improve my skills through real-world projects such as e-commerce platforms, dashboards, and SaaS applications. My goal is to become a highly skilled engineer capable of building production-ready systems.
+
+    </p>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-32 px-6 bg-gradient-to-br from-gray-950 via-gray-900 to-black">
+
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Title -->
+    <h2 class="text-4xl font-bold text-center mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Skills & Expertise</h2>
+    <p class="text-gray-400 text-center mb-16 text-lg">
+      Technologies I use to build modern full-stack applications
+    </p>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+      <!-- Card -->
+      <div class="group card-hover bg-gray-900/30 border border-gray-800/50 rounded-3xl p-8 text-center hover:border-blue-500/50 backdrop-blur-sm">
+
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-brands fa-html5"></i></div>
+        <h3 class="font-semibold text-lg group-hover:text-blue-400 transition-colors">HTML</h3>
+
+      </div>
+
+      <div class="group card-hover bg-gray-900/30 border border-gray-800/50 rounded-3xl p-8 text-center hover:border-blue-500/50 backdrop-blur-sm">
+
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-brands fa-css3-alt"></i></div>
+        <h3 class="font-semibold text-lg group-hover:text-blue-400 transition-colors">Tailwind</h3>
+
+      </div>
+
+      <div class="group card-hover bg-gray-900/30 border border-gray-800/50 rounded-3xl p-8 text-center hover:border-blue-500/50 backdrop-blur-sm">
+
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-brands fa-js"></i></div>
+        <h3 class="font-semibold text-lg group-hover:text-blue-400 transition-colors">JavaScript</h3>
+
+      </div>
+
+      <div class="group card-hover bg-gray-900/30 border border-gray-800/50 rounded-3xl p-8 text-center hover:border-blue-500/50 backdrop-blur-sm">
+
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-brands fa-react"></i></div>
+        <h3 class="font-semibold text-lg group-hover:text-blue-400 transition-colors">React</h3>
+
+      </div>
+
+      <div class="group card-hover bg-gray-900/30 border border-gray-800/50 rounded-3xl p-8 text-center hover:border-blue-500/50 backdrop-blur-sm">
+
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-brands fa-react"></i></div>
+        <h3 class="font-semibold text-lg group-hover:text-blue-400 transition-colors">Next.js</h3>
+
+      </div>
+
+      <div class="group card-hover bg-gray-900/30 border border-gray-800/50 rounded-3xl p-8 text-center hover:border-blue-500/50 backdrop-blur-sm">
+
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-brands fa-node-js"></i></div>
+        <h3 class="font-semibold text-lg group-hover:text-blue-400 transition-colors">Node.js</h3>
+
+      </div>
+
+      <div class="group card-hover bg-gray-900/30 border border-gray-800/50 rounded-3xl p-8 text-center hover:border-blue-500/50 backdrop-blur-sm">
+
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-server"></i></div>
+        <h3 class="font-semibold text-lg group-hover:text-blue-400 transition-colors">Express</h3>
+
+      </div>
+
+      <div class="group card-hover bg-gray-900/30 border border-gray-800/50 rounded-3xl p-8 text-center hover:border-blue-500/50 backdrop-blur-sm">
+
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300"><i class="fa-solid fa-database"></i></div>
+        <h3 class="font-semibold text-lg group-hover:text-blue-400 transition-colors">MySQL</h3>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<!-- PROJECTS -->
+<section id="projects" class="py-32 px-6 bg-gradient-to-br from-black via-gray-900 to-gray-950">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Title -->
+    <h2 class="text-4xl font-bold text-center mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+      My Projects
+    </h2>
+
+    <p class="text-gray-400 text-center mb-8 text-lg">
+      Hover on cards to preview • Click to view full demo
+    </p>
+
+    <!-- Grid -->
+    <div class="grid md:grid-cols-3 gap-10">
+
+      <!-- CARD 1 -->
+  <div class="group relative overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/30 cursor-pointer hover:border-blue-500/50 transition-all duration-300">
+
+  <!-- IMAGE -->
+  <img src="https://images.unsplash.com/photo-1523475496153-3d6cc0f0bf19"
+    class="w-full h-56 object-cover group-hover:scale-110 transition duration-500"
+  />
+
+  <!-- VIDEO OVERLAY -->
+  <video class="absolute top-0 left-0 w-full h-56 object-cover opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
+    muted loop autoplay>
+    <source src="./uploads/205ea1af-6b2a-4d70-b315-0a6ef96d6083.mp4" type="video/mp4">
+  </video>
+
+  <!-- CONTENT -->
+  <div class="p-6">
+    <h3 class="text-xl font-semibold group-hover:text-blue-400 transition">
+      E-Commerce App
+    </h3>
+
+    <p class="text-gray-400 text-sm mt-2">
+      Full-stack shopping platform with cart, auth, and payments.
+    </p>
+
+    <!-- 🔥 LIVE DEMO BUTTON -->
+    <a href="https://your-deployment-url.vercel.app" target="_blank"
+       class="inline-block mt-3 text-sm text-blue-400 hover:underline inline-flex items-center gap-2">
+      <i class="fa-solid fa-link"></i> Live Demo
+    </a>
+
+    <div class="mt-4 text-xs text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+      Click to view demo →
+    </div>
+  </div>
+
+</div>
+
+      <!-- CARD 2 -->
+      <div class="group relative overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/30 cursor-pointer hover:border-blue-500/50 transition-all duration-300">
+
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71"
+          class="w-full h-56 object-cover group-hover:scale-110 transition duration-500"
+        />
+
+        <video class="absolute top-0 left-0 w-full h-56 object-cover opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
+          muted loop autoplay>
+          <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+        </video>
+
+        <div class="p-6">
+          <h3 class="text-xl font-semibold group-hover:text-blue-400 transition">
+            Admin Dashboard
+          </h3>
+          <p class="text-gray-400 text-sm mt-2">
+            Real-time analytics dashboard with charts and users data.
+          </p>
+          <div class="mt-4 text-xs text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            Click to view demo →
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="group relative overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/30 cursor-pointer hover:border-blue-500/50 transition-all duration-300">
+
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31"
+          class="w-full h-56 object-cover group-hover:scale-110 transition duration-500"
+        />
+
+        <video class="absolute top-0 left-0 w-full h-56 object-cover opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
+          muted loop autoplay>
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+
+        <div class="p-6">
+          <h3 class="text-xl font-semibold group-hover:text-blue-400 transition">
+            SaaS Platform
+          </h3>
+          <p class="text-gray-400 text-sm mt-2">
+            Multi-user SaaS system with authentication and billing.
+          </p>
+          <div class="mt-4 text-xs text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+            Click to view demo →
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ADD PROJECT MODAL -->
+<div id="addProjectModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div class="bg-gray-900/95 border border-gray-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+    <!-- Modal Header -->
+    <div class="flex justify-between items-center p-6 border-b border-gray-800 flex-shrink-0">
+      <h3 class="text-2xl font-bold text-white">Add New Project</h3>
+      <button id="closeAddModal" class="text-gray-400 hover:text-white text-3xl transition-colors">&times;</button>
+    </div>
+
+    <!-- Modal Content - Scrollable -->
+    <div class="p-6 overflow-y-auto flex-1">
+      <form id="addProjectForm" class="space-y-6">
+        <!-- Project Title -->
+        <div>
+          <label class="text-sm text-gray-300 font-medium mb-2 block">Project Title *</label>
+          <input type="text" id="projectTitle" placeholder="Enter project title"
+            class="w-full p-3 bg-gray-800/50 border border-gray-700/50 rounded-xl focus:border-blue-500/50 focus:outline-none transition-all placeholder-gray-500" required/>
+        </div>
+
+        <!-- Project Description -->
+        <div>
+          <label class="text-sm text-gray-300 font-medium mb-2 block">Project Description *</label>
+          <textarea id="projectDescription" placeholder="Describe your project..."
+            class="w-full p-3 bg-gray-800/50 border border-gray-700/50 rounded-xl h-32 focus:border-blue-500/50 focus:outline-none transition-all placeholder-gray-500 resize-none" required></textarea>
+        </div>
+
+        <!-- Tech Stack -->
+        <div>
+          <label class="text-sm text-gray-300 font-medium mb-2 block">Tech Stack (comma separated)</label>
+          <input type="text" id="projectTech" placeholder="Next.js, Node.js, MySQL"
+            class="w-full p-3 bg-gray-800/50 border border-gray-700/50 rounded-xl focus:border-blue-500/50 focus:outline-none transition-all placeholder-gray-500"/>
+        </div>
+
+        <!-- Deployment URL -->
+        <div>
+          <label class="text-sm text-gray-300 font-medium mb-2 block">Deployment URL (optional)</label>
+          <input type="url" id="projectDeployUrl" placeholder="https://myproject.com"
+            class="w-full p-3 bg-gray-800/50 border border-gray-700/50 rounded-xl focus:border-blue-500/50 focus:outline-none transition-all placeholder-gray-500"/>
+          <p class="text-xs text-gray-500 mt-1">Link to live project or demo</p>
+        </div>
+
+        <!-- Video Source Type -->
+        <div>
+          <label class="text-sm text-gray-300 font-medium mb-3 block">Video Source</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="videoType" value="url" checked class="text-blue-500"/>
+              <span class="text-gray-300">Video URL</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="videoType" value="file" class="text-blue-500"/>
+              <span class="text-gray-300">Upload Video File</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Video URL Input -->
+        <div id="urlInput">
+          <label class="text-sm text-gray-300 font-medium mb-2 block">Video URL *</label>
+          <input type="url" id="projectVideoUrl" placeholder="https://example.com/video.mp4"
+            class="w-full p-3 bg-gray-800/50 border border-gray-700/50 rounded-xl focus:border-blue-500/50 focus:outline-none transition-all placeholder-gray-500" required/>
+          <p class="text-xs text-gray-500 mt-1">Supported formats: MP4, WebM, OGV</p>
+        </div>
+
+        <!-- Video File Input -->
+        <div id="fileInput" class="hidden">
+          <label class="text-sm text-gray-300 font-medium mb-2 block">Upload Video File *</label>
+          <input type="file" id="projectVideoFile" accept="video/*"
+            class="w-full p-3 bg-gray-800/50 border border-gray-700/50 rounded-xl focus:border-blue-500/50 focus:outline-none transition-all file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"/>
+          <p class="text-xs text-gray-500 mt-1">Max file size: 50MB. Supported formats: MP4, WebM, OGV</p>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4 border-t border-gray-800">
+          <button type="submit"
+            class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 transition-all duration-300 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 text-lg">
+            Add Project
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div id="projectModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+  <div class="bg-gray-900/90 border border-gray-800 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+    <!-- Modal Header -->
+    <div class="flex justify-between items-center p-6 border-b border-gray-800 flex-shrink-0">
+      <h3 id="modalTitle" class="text-2xl font-bold text-white">Project Title</h3>
+      <button id="closeModal" class="text-gray-400 hover:text-white text-3xl transition-colors">&times;</button>
+    </div>
+    
+    <!-- Modal Content - Scrollable -->
+    <div class="p-6 overflow-y-auto flex-1">
+      <video id="modalVideo" class="w-full rounded-2xl mb-6" controls autoplay muted>
+        <source id="modalVideoSrc" src="" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      
+      <div class="space-y-6">
+        <p id="modalDescription" class="text-gray-300 text-lg leading-relaxed">
+          Project description will appear here.
+        </p>
+        
+        <div class="flex flex-wrap gap-3 pt-4 border-t border-gray-800">
+          <span class="px-4 py-2 bg-blue-600/20 text-blue-400 rounded-full text-sm font-medium">Next.js</span>
+          <span class="px-4 py-2 bg-green-600/20 text-green-400 rounded-full text-sm font-medium">Node.js</span>
+          <span class="px-4 py-2 bg-purple-600/20 text-purple-400 rounded-full text-sm font-medium">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="py-32 px-6 bg-gradient-to-br from-gray-950 via-gray-900 to-black">
+
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Title -->
+    <h2 class="text-4xl font-bold text-center mb-6 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">
+      Get In Touch
+    </h2>
+
+    <p class="text-gray-400 text-center mb-16 text-lg">
+      Have a project idea? Let's build something amazing together.
+    </p>
+
+    <!-- Form Card -->
+    <div class="bg-gray-900/40 border border-gray-800/50 backdrop-blur-xl rounded-3xl p-10 shadow-2xl">
+
+      <form id="form" class="space-y-6">
+
+        <!-- Name -->
+        <div>
+          <label class="text-sm text-gray-300 font-medium">Name</label>
+          <input type="text" placeholder="Enter your name"
+            class="w-full mt-3 p-4 bg-gray-800/50 border border-gray-700/50 rounded-xl focus:border-blue-500/50 focus:outline-none transition-all duration-300 placeholder-gray-500" required/>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="text-sm text-gray-300 font-medium">Email</label>
+          <input type="email" placeholder="Enter your email"
+            class="w-full mt-3 p-4 bg-gray-800/50 border border-gray-700/50 rounded-xl focus:border-blue-500/50 focus:outline-none transition-all duration-300 placeholder-gray-500" required/>
+        </div>
+
+        <!-- Message -->
+        <div>
+          <label class="text-sm text-gray-300 font-medium">Message</label>
+          <textarea placeholder="Write your message..."
+            class="w-full mt-3 p-4 bg-gray-800/50 border border-gray-700/50 rounded-xl h-40 focus:border-blue-500/50 focus:outline-none transition-all duration-300 placeholder-gray-500 resize-none" required></textarea>
+        </div>
+
+        <!-- Button -->
+        <button
+          class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 transition-all duration-300 py-4 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 text-lg">
+          Send Message
+        </button>
+
+      </form>
+
+      <!-- Success Message -->
+      <p id="msg" class="text-green-400 mt-6 hidden text-center text-lg font-medium">
+        ✔ Message sent successfully!
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" class="fixed bottom-8 right-8 bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg transition-all duration-300 opacity-0 transform translate-y-4 hover:scale-110 z-50">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- FOOTER -->
+<footer class="text-center py-8 text-gray-500 border-t border-gray-800/50 bg-black/50 backdrop-blur-sm">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="text-lg">© 2026 DevPortfolio. Built with ❤️ using Next.js & Tailwind CSS</p>
+    <div class="mt-4 flex justify-center space-x-6 text-xl">
+      <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors"><i class="fa-brands fa-github"></i></a>
+      <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors"><i class="fa-brands fa-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- JS -->
+<script>
+    
+  // MOBILE MENU FIX
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("mobileMenu");
+
+  let open = false;
+
+  btn.addEventListener("click", () => {
+    open = !open;
+    menu.classList.toggle("hidden");
+
+    btn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  document.querySelectorAll("#mobileMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      btn.innerHTML = "☰";
+      open = false;
+    });
+  });
+  // TYPEWRITER
+ const texts = [
+  "Building Full-Stack Applications",
+  "Creating Modern UI Systems",
+  "Developing Scalable Web Apps",
+  "Next.js • Node.js • Tailwind Expert",
+  "MySQL Database Design & Optimization",
+  "REST API Development with Node.js + Express",
+  "Authentication • JWT • Secure Backend Systems",
+ 
+];
+
+  let i = 0, j = 0, isDeleting = false;
+
+  function typeWriter() {
+    const el = document.getElementById("typewriter");
+    const current = texts[i];
+
+    if (!isDeleting) {
+      el.innerHTML = current.substring(0, j + 1);
+      j++;
+
+      if (j === current.length) {
+        isDeleting = true;
+        setTimeout(typeWriter, 1200);
+        return;
+      }
+    } else {
+      el.innerHTML = current.substring(0, j - 1);
+      j--;
+
+      if (j === 0) {
+        isDeleting = false;
+        i = (i + 1) % texts.length;
+      }
+    }
+
+    setTimeout(typeWriter, isDeleting ? 50 : 90);
+  }
+
+  typeWriter();
+
+  // FORM
+  document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("msg").classList.remove("hidden");
+    this.reset();
+  });
+
+    const aboutBox = document.getElementById("aboutBox");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        aboutBox.classList.remove("opacity-0", "translate-y-10");
+        aboutBox.classList.add("opacity-100", "translate-y-0");
+      }
+    });
+  });
+
+  observer.observe(aboutBox);
+
+  // BACK TO TOP
+  const backToTopBtn = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.remove("opacity-0", "translate-y-4");
+      backToTopBtn.classList.add("opacity-100", "translate-y-0");
+    } else {
+      backToTopBtn.classList.remove("opacity-100", "translate-y-0");
+      backToTopBtn.classList.add("opacity-0", "translate-y-4");
+    }
+  });
+
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // ADD PROJECT FUNCTIONALITY
+  const addProjectModal = document.getElementById("addProjectModal");
+  const addProjectBtn = document.getElementById("addProjectBtn");
+  const closeAddModal = document.getElementById("closeAddModal");
+  const addProjectForm = document.getElementById("addProjectForm");
+  const urlInput = document.getElementById("urlInput");
+  const fileInput = document.getElementById("fileInput");
+  const projectsGrid = document.querySelector("#projects .grid");
+
+  // Open add project modal (only if button exists)
+  if (addProjectBtn) {
+    addProjectBtn.addEventListener("click", () => {
+      addProjectModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    });
+  }
+
+  // Close add project modal
+  closeAddModal.addEventListener("click", () => {
+    addProjectModal.classList.add("hidden");
+    document.body.style.overflow = "auto";
+    addProjectForm.reset();
+  });
+
+  // Close modal on outside click
+  addProjectModal.addEventListener("click", (e) => {
+    if (e.target === addProjectModal) {
+      addProjectModal.classList.add("hidden");
+      document.body.style.overflow = "auto";
+      addProjectForm.reset();
+    }
+  });
+
+  // Toggle video input type
+  document.querySelectorAll('input[name="videoType"]').forEach(radio => {
+    radio.addEventListener("change", (e) => {
+      if (e.target.value === "url") {
+        urlInput.classList.remove("hidden");
+        fileInput.classList.add("hidden");
+        document.getElementById("projectVideoUrl").required = true;
+        document.getElementById("projectVideoFile").required = false;
+      } else {
+        urlInput.classList.add("hidden");
+        fileInput.classList.remove("hidden");
+        document.getElementById("projectVideoUrl").required = false;
+        document.getElementById("projectVideoFile").required = true;
+      }
+    });
+  });
+
+  // Handle form submission
+  addProjectForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const title = document.getElementById("projectTitle").value.trim();
+    const description = document.getElementById("projectDescription").value.trim();
+    const techInput = document.getElementById("projectTech").value.trim();
+    const videoType = document.querySelector('input[name="videoType"]:checked').value;
+
+    let videoSrc = "";
+    if (videoType === "url") {
+      videoSrc = document.getElementById("projectVideoUrl").value.trim();
+    } else {
+      const file = document.getElementById("projectVideoFile").files[0];
+      if (file) {
+        videoSrc = URL.createObjectURL(file);
+      }
+    }
+
+    // Parse tech stack
+    const tech = techInput ? techInput.split(",").map(t => t.trim()).filter(t => t) : ["Technology"];
+
+    // Create new project object
+    const newProject = {
+      title,
+      video: videoSrc,
+      description,
+      tech
+    };
+
+    // Add to projects array
+    projects.push(newProject);
+
+    // Add to DOM
+    addProjectToDOM(newProject, projects.length - 1);
+
+    // Close modal and reset form
+    addProjectModal.classList.add("hidden");
+    document.body.style.overflow = "auto";
+    addProjectForm.reset();
+
+    // Show success message
+    showSuccessMessage("Project added successfully!");
+  });
+
+  // Function to add project to DOM
+  function addProjectToDOM(project, index) {
+    const projectCard = document.createElement("div");
+    projectCard.className = "group relative overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/30 cursor-pointer hover:border-blue-500/50 transition-all duration-300";
+    projectCard.innerHTML = `
+      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop"
+        class="w-full h-56 object-cover group-hover:scale-110 transition duration-500"
+      />
+      <video class="absolute top-0 left-0 w-full h-56 object-cover opacity-0 group-hover:opacity-100 transition duration-500"
+        muted loop autoplay>
+        <source src="${project.video}" type="video/mp4">
+      </video>
+      <div class="p-6">
+        <h3 class="text-xl font-semibold group-hover:text-blue-400 transition">
+          ${project.title}
+        </h3>
+        <p class="text-gray-400 text-sm mt-2">
+          ${project.description.length > 80 ? project.description.substring(0, 80) + "..." : project.description}
+        </p>
+        <div class="mt-4 text-xs text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+          Click to view demo →
+        </div>
+      </div>
+    `;
+
+    // Add click event listener
+    projectCard.addEventListener("click", () => {
+      const modal = document.getElementById("projectModal");
+      const modalVideo = document.getElementById("modalVideo");
+      const modalVideoSrc = document.getElementById("modalVideoSrc");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDescription = document.getElementById("modalDescription");
+
+      modalTitle.textContent = project.title;
+      modalVideoSrc.src = project.video;
+      modalDescription.textContent = project.description;
+
+      const techContainer = modal.querySelector(".flex.flex-wrap.gap-3");
+      if (techContainer) {
+        techContainer.innerHTML = project.tech.map(tech =>
+          `<span class="px-4 py-2 bg-blue-600/20 text-blue-400 rounded-full text-sm font-medium">${tech}</span>`
+        ).join("");
+      }
+
+      modal.classList.remove("hidden");
+      modalVideo.load();
+      modalVideo.play();
+      document.body.style.overflow = "hidden";
+    });
+
+    projectsGrid.appendChild(projectCard);
+  }
+
+  // Function to show success message
+  function showSuccessMessage(message) {
+    const successMsg = document.createElement("div");
+    successMsg.className = "fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-xl shadow-lg z-50 transform translate-x-full transition-transform duration-300";
+    successMsg.textContent = message;
+    document.body.appendChild(successMsg);
+
+    setTimeout(() => {
+      successMsg.classList.remove("translate-x-full");
+    }, 100);
+
+    setTimeout(() => {
+      successMsg.classList.add("translate-x-full");
+      setTimeout(() => {
+        document.body.removeChild(successMsg);
+      }, 300);
+    }, 3000);
+  }
+
+  // PROJECT MODAL
+  const modal = document.getElementById("projectModal");
+  const modalVideo = document.getElementById("modalVideo");
+  const modalVideoSrc = document.getElementById("modalVideoSrc");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDescription = document.getElementById("modalDescription");
+  const closeModal = document.getElementById("closeModal");
+
+  // Project data
+const projects = [
+  {
+    title: "E-Commerce App",
+    video: "./uploads/205ea1af-6b2a-4d70-b315-0a6ef96d6083.mp4",
+    description:
+      "Full-stack shopping platform with cart system, authentication, product management and payment flow. Built with modern technologies for seamless user experience and secure transactions.",
+    tech: ["Next.js", "Node.js", "MySQL", "Stripe"],
+    liveUrl: "https://your-ecommerce-app.vercel.app"
+  },
+  {
+    title: "Admin Dashboard",
+    video: "https://www.w3schools.com/html/movie.mp4",
+    description:
+      "Powerful analytics dashboard with real-time charts, user management and order tracking system. Features interactive data visualization and comprehensive admin controls.",
+    tech: ["React", "Express", "MongoDB", "Chart.js"],
+    liveUrl: "https://your-admin-dashboard.vercel.app"
+  },
+  {
+    title: "SaaS Platform",
+    video: "https://www.w3schools.com/html/mov_bbb.mp4",
+    description:
+      "Multi-user SaaS system with authentication, subscription flow and scalable backend architecture. Designed for high-performance and enterprise-level applications.",
+    tech: ["Next.js", "Node.js", "JWT", "PostgreSQL"],
+    liveUrl: "https://your-saas-platform.vercel.app"
+  }
+];
+
+  // Add click listeners to project cards
+  document.querySelectorAll("#projects .group").forEach((card, index) => {
+    card.addEventListener("click", () => {
+      const project = projects[index];
+      
+      // Set modal content
+      modalTitle.textContent = project.title;
+      modalVideoSrc.src = project.video;
+      modalDescription.textContent = project.description;
+      
+      // Update tech stack - find the tech container within the modal content
+      const techContainer = modal.querySelector(".flex.flex-wrap.gap-3");
+      if (techContainer) {
+        techContainer.innerHTML = project.tech.map(tech => 
+          `<span class="px-4 py-2 bg-blue-600/20 text-blue-400 rounded-full text-sm font-medium">${tech}</span>`
+        ).join("");
+      }
+      
+      // Show modal
+      modal.classList.remove("hidden");
+      modalVideo.load();
+      modalVideo.play();
+      
+      // Prevent body scroll
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  // Close modal
+  closeModal.addEventListener("click", () => {
+    modal.classList.add("hidden");
+    modalVideo.pause();
+    document.body.style.overflow = "auto";
+  });
+
+  // Close modal on outside click
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.add("hidden");
+      modalVideo.pause();
+      document.body.style.overflow = "auto";
+    }
+  });
+
+  // Close modal on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+      modal.classList.add("hidden");
+      modalVideo.pause();
+      document.body.style.overflow = "auto";
+    }
+  });
+</script>
+
+</body>
+</html>
