@@ -54,129 +54,240 @@
         transform: translateY(0);
       }
     }
+
+    
+
+.nav-link{
+  position:relative;
+  color:#d1d5db;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-link:hover{
+  color:#60a5fa;
+}
+
+.nav-link::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:0;
+  height:2px;
+  background:#3b82f6;
+  transition:width .3s ease;
+}
+
+.nav-link:hover::after{
+  width:100%;
+}
+
+.nav-link.active{
+  color:#60a5fa;
+}
+
+.nav-link.active::after{
+  width:100%;
+}
+
   </style>
+ 
+
 </head>
 
 <body class="bg-gray-950 text-white">
 
   <!-- NAVBAR -->
-  <header class="fixed w-full top-0 bg-black/70 backdrop-blur-lg border-b border-gray-800/50 z-50">
-    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+<!-- NAVBAR -->
+<header class="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-xl border-b border-gray-800">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="flex items-center justify-between h-20">
 
       <!-- Logo -->
-      <h1 class="font-bold text-xl text-blue-400">DevPortfolio</h1>
+      <a href="#home" class="flex items-center gap-3">
+
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-lg">
+          A
+        </div>
+
+        <div>
+          <h1 class="text-xl font-bold text-white">
+            Aftab Ahmed
+          </h1>
+          <p class="text-xs text-gray-400">
+            Full Stack Developer
+          </p>
+        </div>
+
+      </a>
 
       <!-- Desktop Menu -->
-      <nav class="hidden md:flex space-x-8 text-sm font-medium">
-        <a href="#home" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2">
-          Home</a>
-        <a href="#about" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2">
-          About</a>
-        <a href="#skills" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2">
-          Skills</a>
-        <a href="#projects" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2">
-          Projects</a>
-        <a href="#contact" class="hover:text-blue-400 transition-colors duration-300 inline-flex items-center gap-2">
-          Contact</a>
+      <nav class="hidden md:flex items-center gap-8">
+
+        <a href="#home" class="nav-link active">
+          Home
+        </a>
+
+        <a href="#about" class="nav-link">
+          About
+        </a>
+
+        <a href="#skills" class="nav-link">
+          Skills
+        </a>
+
+        <a href="#projects" class="nav-link">
+          Projects
+        </a>
+
+        <a href="#contact" class="nav-link">
+          Contact
+        </a>
+
       </nav>
 
-      <!-- Mobile Button -->
-      <button id="menuBtn" class="md:hidden text-2xl text-blue-400 hover:text-blue-300 transition-colors">
-        <i class="fa-solid fa-bars"></i>
-      </button>
+      <!-- Right Side -->
+      <div class="flex items-center gap-4">
+
+        <a href="#contact"
+          class="hidden md:flex px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold hover:scale-105 transition duration-300 shadow-lg shadow-blue-500/20">
+          Hire Me
+        </a>
+
+        <!-- Mobile Button -->
+        <button id="menuBtn"
+          class="md:hidden text-2xl text-blue-400">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+      </div>
+
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-black/95 backdrop-blur-lg border-t border-gray-800/50">
-      <div class="px-6 py-6 space-y-4 flex flex-col">
-        <a href="#home"
-          class="px-4 py-3 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-3 text-blue-400">
-          <i class="fa-solid fa-house"></i> Home
-        </a>
-        <a href="#about"
-          class="px-4 py-3 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-3 text-blue-400">
-          <i class="fa-solid fa-user"></i> About
-        </a>
-        <a href="#skills"
-          class="px-4 py-3 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-3 text-blue-400">
-          <i class="fa-solid fa-lightbulb"></i> Skills
-        </a>
-        <a href="#projects"
-          class="px-4 py-3 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-3 text-blue-400">
-          <i class="fa-solid fa-folder-open"></i> Projects
-        </a>
-        <a href="#contact"
-          class="px-4 py-3 rounded-lg bg-blue-600/80 hover:bg-blue-700/80 transition-all duration-300 flex items-center gap-3 font-semibold">
-          <i class="fa-solid fa-paper-plane"></i> Contact
-        </a>
-      </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu"
+    class="hidden md:hidden bg-black/95 backdrop-blur-xl border-t border-gray-800">
+
+    <div class="p-6 space-y-3">
+
+      <a href="#home"
+        class="mobile-link flex items-center gap-3 p-4 rounded-xl bg-gray-900 hover:bg-blue-600 transition">
+        <i class="fa-solid fa-house"></i>
+        Home
+      </a>
+
+      <a href="#about"
+        class="mobile-link flex items-center gap-3 p-4 rounded-xl bg-gray-900 hover:bg-blue-600 transition">
+        <i class="fa-solid fa-user"></i>
+        About
+      </a>
+
+      <a href="#skills"
+        class="mobile-link flex items-center gap-3 p-4 rounded-xl bg-gray-900 hover:bg-blue-600 transition">
+        <i class="fa-solid fa-code"></i>
+        Skills
+      </a>
+
+      <a href="#projects"
+        class="mobile-link flex items-center gap-3 p-4 rounded-xl bg-gray-900 hover:bg-blue-600 transition">
+        <i class="fa-solid fa-folder-open"></i>
+        Projects
+      </a>
+
+      <a href="#contact"
+        class="mobile-link flex items-center justify-center gap-3 p-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 font-semibold">
+        <i class="fa-solid fa-paper-plane"></i>
+        Contact Me
+      </a>
+
     </div>
-  </header>
+
+  </div>
+
+</header>
+
 
   <!-- HERO -->
-  <section id="home" class="min-h-screen flex items-center hero-bg px-4 md:px-6 relative overflow-hidden py-16 md:py-0">
+<!-- HERO SECTION -->
+<section id="home"
+  class="min-h-screen flex items-center hero-bg px-4 sm:px-6 lg:px-8 relative overflow-hidden pt-24 md:pt-0">
 
-    <div class="absolute inset-0 bg-gradient-to-br from-black/50 via-transparent to-black/50"></div>
-    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center relative z-10">
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-br from-black/50 via-transparent to-black/50"></div>
 
-      <!-- LEFT -->
-      <div class="animate-fade-in text-center md:text-left">
+  <div
+    class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center relative z-10">
 
-        <p class="text-blue-400 uppercase tracking-widest text-sm font-medium mb-6">
-          Available for Freelance Work
-        </p>
+    <!-- LEFT CONTENT -->
+    <div class="animate-fade-in text-center md:text-left order-2 md:order-1">
 
-        <h1
-          class="text-4xl md:text-7xl font-bold leading-tight bg-gradient-to-r from-white via-blue-200 to-blue-400 bg-clip-text text-transparent">
-          I'm a <span class="text-blue-400">Full Stack Developer</span>
-        </h1>
+      <h1
+        class="text-4xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight bg-gradient-to-r from-white via-blue-200 to-blue-400 bg-clip-text text-transparent">
+        I'm a <span class="text-blue-400">Full Stack Developer</span>
+      </h1>
 
-        <h2 class="text-lg md:text-2xl mt-6 text-gray-300 font-light">
-          <span id="typewriter" class="border-r-2 border-blue-400 pr-2 animate-pulse"></span>
-        </h2>
+      <h2 class="text-lg sm:text-xl md:text-2xl mt-5 md:mt-6 text-gray-300 font-light">
+        <span id="typewriter"
+          class="border-r-2 border-blue-400 pr-2 animate-pulse"></span>
+      </h2>
 
-        <p class="text-gray-400 mt-8 leading-8 text-base md:text-lg">
-          I build scalable full-stack apps, dashboards, and modern web platforms using Next.js, Node.js, and Tailwind
-          CSS.
-        </p>
+      <p
+        class="text-gray-400 mt-6 md:mt-8 leading-7 md:leading-8 text-sm sm:text-base md:text-lg max-w-2xl mx-auto md:mx-0">
+        I build scalable full-stack applications, dashboards, and modern web
+        platforms using Next.js, Node.js, Express.js, MongoDB, MySQL, and
+        Tailwind CSS.
+      </p>
 
-        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-          <a href="#projects"
-            class="px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-xl transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 text-center inline-flex items-center justify-center gap-2">
-            <i class="fa-solid fa-briefcase"></i> View Work
-          </a>
+      <!-- Buttons -->
+      <div
+        class="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
 
-          <a href="#contact"
-            class="px-6 md:px-8 py-3 md:py-4 border-2 border-blue-400 hover:border-blue-300 text-blue-400 hover:text-blue-300 rounded-xl transition-all duration-300 font-semibold hover:bg-blue-400/10 text-center inline-flex items-center justify-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i> Hire Me
-          </a>
-        </div>
+        <a href="#projects"
+          class="px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-xl transition-all duration-300 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 text-center inline-flex items-center justify-center gap-2">
+          <i class="fa-solid fa-briefcase"></i>
+          View Work
+        </a>
 
-      </div>
-
-      <!-- RIGHT IMAGE -->
-      <div class="flex justify-center relative mt-8 md:mt-0">
-
-        <!-- Glow Background -->
-        <div
-          class="absolute w-[350px] h-[350px] md:w-[550px] md:h-[550px] bg-gradient-to-r from-blue-600/20 to-purple-600/20 blur-3xl rounded-full animate-pulse">
-        </div>
-
-        <!-- Image Container -->
-        <!-- Image Container -->
-        <div class="relative p-4 md:p-6">
-
-          <img src="./uploads/image.png" type="jpeg"
-            class="w-[280px] md:w-[550px] lg:w-[600px] object-contain drop-shadow-2xl brightness-110" alt="Developer" />
-
-        </div>
+        <a href="#contact"
+          class="px-6 md:px-8 py-3 md:py-4 border-2 border-blue-400 hover:border-blue-300 text-blue-400 hover:text-blue-300 rounded-xl transition-all duration-300 font-semibold hover:bg-blue-400/10 text-center inline-flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          Hire Me
+        </a>
 
       </div>
+
     </div>
-  </section>
+
+    <!-- RIGHT IMAGE -->
+    <div class="flex justify-center relative mt-8 md:mt-0 order-1 md:order-2">
+
+      <!-- Glow Background -->
+      <div
+        class="absolute w-[250px] h-[250px] sm:w-[350px] sm:h-[350px] md:w-[550px] md:h-[550px] bg-gradient-to-r from-blue-600/20 to-purple-600/20 blur-3xl rounded-full animate-pulse">
+      </div>
+
+      <!-- Image -->
+      <div class="relative p-2 md:p-6">
+        <img
+          src="./uploads/image.png"
+          alt="Developer"
+          class="w-full max-w-[220px] sm:max-w-[320px] md:max-w-[500px] lg:max-w-[600px] object-contain drop-shadow-2xl brightness-110 mx-auto" />
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
   <!-- ABOUT SECTION (ULTRA PREMIUM UI) -->
-  <section id="about" class="py-28 px-6 bg-black text-white relative overflow-hidden">
+  <section id="about" class="py-28 px-4 sm:px-6 lg:px-8 bg-black text-white relative overflow-hidden">
 
     <!-- glow background -->
     <div class="absolute inset-0">
@@ -185,12 +296,12 @@
       </div>
     </div>
 
-    <div class="max-w-6xl mx-auto relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
       <!-- Heading -->
       <div class="text-center mb-16">
         <h2
-          class="text-5xl font-extrabold bg-gradient-to-r from-white via-cyan-300 to-blue-500 bg-clip-text text-transparent">
+          class="text-3xl md:text-5xl font-extrabold bg-gradient-to-r from-white via-cyan-300 to-blue-500 bg-clip-text text-transparent">
           About Me
         </h2>
         <p class="text-gray-400 mt-4 text-lg">
@@ -230,7 +341,7 @@
         <div class="space-y-6">
 
           <!-- STATS -->
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
             <div
               class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:border-blue-500/50 transition">
@@ -290,14 +401,14 @@
 
   <!-- SKILLS -->
   <!-- SKILLS SECTION -->
-  <section id="skills" class="py-28 px-6 bg-gradient-to-br from-black via-gray-950 to-black text-white">
+  <section id="skills" class="py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-black via-gray-950 to-black text-white">
 
-    <div class="max-w-6xl mx-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Heading -->
       <div class="text-center mb-16">
         <h2
-          class="text-5xl font-extrabold bg-gradient-to-r from-white via-blue-300 to-blue-500 bg-clip-text text-transparent">
+          class="text-3xl md:text-5xl font-extrabold bg-gradient-to-r from-white via-blue-300 to-blue-500 bg-clip-text text-transparent">
           Skills & Expertise
         </h2>
         <p class="text-gray-400 mt-4 text-lg">
@@ -308,7 +419,7 @@
       <!-- FRONTEND -->
       <h3 class="text-blue-400 font-semibold mb-6 text-lg">Frontend</h3>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-12">
 
         <!-- Next.js -->
         <div
@@ -405,7 +516,7 @@
       <!-- BACKEND -->
       <h3 class="text-blue-400 font-semibold mb-6 text-lg">Backend</h3>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-12">
 
         <!-- Node -->
         <div class="group bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
@@ -453,214 +564,279 @@
 
       <!-- DATABASE -->
       <h3 class="text-blue-400 font-semibold mb-6 text-lg">Database</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+  <!-- MySQL -->
 
-        <!-- MySQL -->
-        <div class="group bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-          <div class="flex items-center gap-4">
-            <i class="fa-solid fa-database text-3xl text-blue-400"></i>
-            <div>
-              <h4 class="font-semibold">MySQL</h4>
-              <p class="text-xs text-gray-400">Advanced</p>
-            </div>
-          </div>
-          <div class="h-1 bg-gray-800 rounded-full mt-4">
-            <div class="h-1 w-[90%] bg-blue-500 rounded-full"></div>
-          </div>
-        </div>
-
-        <!-- MongoDB -->
-        <div class="group bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-          <div class="flex items-center gap-4">
-            <i class="fa-solid fa-leaf text-3xl text-green-400"></i>
-            <div>
-              <h4 class="font-semibold">MongoDB</h4>
-              <p class="text-xs text-gray-400">Intermediate</p>
-            </div>
-          </div>
-          <div class="h-1 bg-gray-800 rounded-full mt-4">
-            <div class="h-1 w-[75%] bg-blue-500 rounded-full"></div>
-          </div>
-        </div>
-
+  <div class="group bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
+    <div class="flex items-center gap-4">
+      <i class="fa-solid fa-database text-3xl text-blue-400"></i>
+      <div>
+        <h4 class="font-semibold">MySQL</h4>
+        <p class="text-xs text-gray-400">Advanced</p>
       </div>
+    </div>
+    <div class="h-1 bg-gray-800 rounded-full mt-4">
+      <div class="h-1 w-[90%] bg-blue-500 rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- MongoDB -->
+
+  <div class="group bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
+    <div class="flex items-center gap-4">
+      <i class="fa-solid fa-leaf text-3xl text-green-400"></i>
+      <div>
+        <h4 class="font-semibold">MongoDB</h4>
+        <p class="text-xs text-gray-400">Intermediate</p>
+      </div>
+    </div>
+    <div class="h-1 bg-gray-800 rounded-full mt-4">
+      <div class="h-1 w-[75%] bg-blue-500 rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- PostgreSQL -->
+
+  <div class="group bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
+    <div class="flex items-center gap-4">
+      <i class="fa-solid fa-database text-3xl text-sky-400"></i>
+      <div>
+        <h4 class="font-semibold">PostgreSQL</h4>
+        <p class="text-xs text-gray-400">Intermediate</p>
+      </div>
+    </div>
+    <div class="h-1 bg-gray-800 rounded-full mt-4">
+      <div class="h-1 w-[80%] bg-blue-500 rounded-full"></div>
+    </div>
+  </div>
+
+</div>
+
 
     </div>
   </section>
 
   <!-- PROJECTS -->
   <!-- PROJECTS -->
-  <section id="projects" class="py-32 px-6 bg-gradient-to-br from-black via-gray-900 to-gray-950">
+<!-- PROJECTS SECTION -->
+<section id="projects"
+  class="py-20 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-black via-gray-900 to-gray-950">
 
-    <div class="max-w-7xl mx-auto">
+  <div class="max-w-7xl mx-auto">
 
-      <!-- Title -->
-      <h2 class="text-5xl font-extrabold text-center tracking-tight
-bg-gradient-to-r from-white via-cyan-300 to-blue-500 
-bg-clip-text text-transparent drop-shadow-lg">
-        MY PROJECTS
+    <!-- Section Title -->
+    <div class="text-center mb-14">
+      <h2
+        class="font-extrabold tracking-tight text-[clamp(2rem,6vw,4rem)] bg-gradient-to-r from-white via-cyan-300 to-blue-500 bg-clip-text text-transparent">
+        Featured Projects
       </h2>
 
-      <p class="text-gray-400 text-center mb-8 text-lg">
-        Hover on cards to preview • Click to view full demo
+      <p
+        class="text-gray-400 mt-4 text-[clamp(.95rem,2vw,1.1rem)] max-w-2xl mx-auto">
+        Real-world applications built with modern technologies and scalable architectures.
       </p>
+    </div>
 
-      <!-- Grid -->
-      <div class="grid md:grid-cols-3 gap-10">
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-        <!-- CARD  start -->
-        <div
-          class="group relative overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/30 cursor-pointer hover:border-blue-500/50 transition-all duration-300">
+      <!-- PROJECT 1 -->
+      <div
+        class="group bg-gray-900/40 backdrop-blur-lg border border-gray-800 rounded-3xl overflow-hidden hover:border-blue-500/50 hover:-translate-y-2 transition-all duration-500 flex flex-col">
 
-          <!-- IMAGE -->
+        <div class="relative overflow-hidden">
           <img src="./uploads/purpule.png"
-            class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
+            class="w-full h-56 md:h-64 object-cover group-hover:scale-110 transition duration-700">
 
-          <!-- VIDEO OVERLAY -->
           <iframe
-            class="absolute top-0 left-0 w-full h-56 opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
+            class="absolute inset-0 w-full h-full opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
             src="https://www.youtube.com/embed/FAI3nN82RcQ?autoplay=1&mute=1&loop=1&playlist=FAI3nN82RcQ"
-            title="YouTube video" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+            allowfullscreen>
           </iframe>
 
-          <!-- CONTENT -->
-          <div class="p-6">
-            <h3 class="text-xl font-semibold group-hover:text-blue-400 transition">
-              E-Commerce App with Admin Dashboard
-            </h3>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+        </div>
 
-            <p class="text-gray-400 text-sm mt-2">
-              A full-stack eCommerce web application built with Next.js, Tailwind CSS, JavaScript, and MySQL. Features
-              include user authentication, product management, shopping cart, secure checkout, order tracking,
-              responsive design, and an admin dashboard for efficient store management
-            </p>
+        <div class="p-6 flex flex-col flex-grow">
 
-            <!-- 🔥 LIVE DEMO BUTTON -->
-            <a href="https://your-deployment-url.vercel.app" target="_blank"
-              class="inline-block mt-3 text-sm text-blue-400 hover:underline inline-flex items-center gap-2">
-              <i class="fa-solid fa-link"></i> Live Demo
-            </a>
+          <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition">
+            E-Commerce App with Admin Dashboard
+          </h3>
 
-            <div class="mt-4 text-xs text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-              Click to view demo →
-            </div>
+          <div class="flex flex-wrap gap-2 mt-4 mb-4">
+            <span class="px-3 py-1 text-xs rounded-full bg-blue-500/20 text-blue-400">Next.js</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-400">MySQL</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-400">Tailwind</span>
+          </div>
+
+          <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+            Complete eCommerce platform featuring authentication,
+            shopping cart, order management, secure checkout,
+            responsive UI, and powerful admin dashboard.
+          </p>
+
+          <div class="mt-6 flex justify-between items-center">
+            <button class="text-blue-400 font-medium hover:text-blue-300 transition">
+              View Demo →
+            </button>
+
+            <span class="text-xs text-gray-500">
+              Full Stack
+            </span>
           </div>
 
         </div>
+      </div>
 
+      <!-- PROJECT 2 -->
+      <div
+        class="group bg-gray-900/40 backdrop-blur-lg border border-gray-800 rounded-3xl overflow-hidden hover:border-blue-500/50 hover:-translate-y-2 transition-all duration-500 flex flex-col">
 
-        <!-- CARD 1 -->
-        <div
-          class="group relative overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/30 cursor-pointer hover:border-blue-500/50 transition-all duration-300">
-
-          <!-- IMAGE -->
+        <div class="relative overflow-hidden">
           <img src="./uploads/6bfe9a0f-4668-41f4-8593-7a29d9071e9d.png"
-            class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
+            class="w-full h-56 md:h-64 object-cover group-hover:scale-110 transition duration-700">
 
-          <!-- VIDEO OVERLAY -->
           <video
-            class="absolute top-0 left-0 w-full h-56 object-cover opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
-            muted loop autoplay>
+            class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition duration-500"
+            autoplay muted loop>
             <source src="./uploads/chrome_QCdjGNAMpt.mp4" type="video/mp4">
           </video>
 
-          <!-- CONTENT -->
-          <div class="p-6">
-            <h3 class="text-xl font-semibold group-hover:text-blue-400 transition">
-              Blog Application with Admin Dashboard
-            </h3>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+        </div>
 
-            <p class="text-gray-400 text-sm mt-2">
-              Full-Stack Blog Platform with Admin Dashboard — Built using Next.js, TypeScript, Tailwind CSS, and
-              Firebase, featuring blog post management, customer data management, authentication, image uploads, and a
-              responsive admin panel
-            </p>
+        <div class="p-6 flex flex-col flex-grow">
 
-            <!-- 🔥 LIVE DEMO BUTTON -->
-            <a href="https://lumina-blog-149951309926.europe-west1.run.app/" target="_blank"
-              class="inline-block mt-3 text-sm text-blue-400 hover:underline inline-flex items-center gap-2">
-              <i class="fa-solid fa-link"></i> Live Demo
-            </a>
+          <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition">
+            Blog Platform & Admin Dashboard
+          </h3>
 
-            <div class="mt-4 text-xs text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-              Click to view demo →
-            </div>
+          <div class="flex flex-wrap gap-2 mt-4 mb-4">
+            <span class="px-3 py-1 text-xs rounded-full bg-blue-500/20 text-blue-400">Next.js</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-yellow-500/20 text-yellow-400">Firebase</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-400">TypeScript</span>
+          </div>
+
+          <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+            Modern blogging platform with authentication,
+            image uploads, content management, admin controls,
+            and responsive user experience.
+          </p>
+
+          <div class="mt-6 flex justify-between items-center">
+            <button class="text-blue-400 font-medium hover:text-blue-300 transition">
+              View Demo →
+            </button>
+
+            <span class="text-xs text-gray-500">
+              CMS
+            </span>
           </div>
 
         </div>
+      </div>
 
-        <!-- CARD 2 -->
-        <div
-          class="group relative overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/30 cursor-pointer hover:border-blue-500/50 transition-all duration-300">
+      <!-- PROJECT 3 -->
+      <div
+        class="group bg-gray-900/40 backdrop-blur-lg border border-gray-800 rounded-3xl overflow-hidden hover:border-blue-500/50 hover:-translate-y-2 transition-all duration-500 flex flex-col">
 
+        <div class="relative overflow-hidden">
           <img src="./uploads/a3803ef8-a63a-409a-9690-aa9fb65b9e03.png"
-            class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
+            class="w-full h-56 md:h-64 object-cover group-hover:scale-110 transition duration-700">
 
           <video
-            class="absolute top-0 left-0 w-full h-56 object-cover opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
-            muted loop autoplay>
+            class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition duration-500"
+            autoplay muted loop>
             <source src="./uploads/Create Next App - Google Chrome 2026-05-14 19-03-14.mp4" type="video/mp4">
           </video>
 
-          <div class="p-6">
-            <h3 class="text-xl font-semibold group-hover:text-blue-400 transition">
-              Enterprise E-Commerce Platform
-            </h3>
-            <p class="text-gray-400 text-sm mt-2">
-              Modern E-Commerce UI/UX Platform — A fully responsive eCommerce frontend developed with Next.js,
-              TypeScript, and Tailwind CSS, showcasing product browsing, cart management
-            </p>
-            <!-- 🔥 LIVE DEMO BUTTON -->
-            <a href="https://functional-ecommerce.vercel.app/" target="_blank"
-              class="inline-block mt-3 text-sm text-blue-400 hover:underline inline-flex items-center gap-2">
-              <i class="fa-solid fa-link"></i> Live Demo
-            </a>
-            <div class="mt-4 text-xs text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-              Click to view demo →
-            </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+        </div>
+
+        <div class="p-6 flex flex-col flex-grow">
+
+          <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition">
+            Enterprise E-Commerce Platform
+          </h3>
+
+          <div class="flex flex-wrap gap-2 mt-4 mb-4">
+            <span class="px-3 py-1 text-xs rounded-full bg-blue-500/20 text-blue-400">Next.js</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-400">TypeScript</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-400">Tailwind</span>
+          </div>
+
+          <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+            Responsive enterprise-grade eCommerce frontend
+            focused on performance, accessibility and modern UI/UX.
+          </p>
+
+          <div class="mt-6 flex justify-between items-center">
+            <button class="text-blue-400 font-medium hover:text-blue-300 transition">
+              View Demo →
+            </button>
+
+            <span class="text-xs text-gray-500">
+              Frontend
+            </span>
           </div>
 
         </div>
+      </div>
 
-        <!-- CARD 3 -->
-        <div
-          class="group relative overflow-hidden rounded-3xl border border-gray-800/50 bg-gray-900/30 cursor-pointer hover:border-blue-500/50 transition-all duration-300">
+      <!-- PROJECT 4 -->
+      <div
+        class="group bg-gray-900/40 backdrop-blur-lg border border-gray-800 rounded-3xl overflow-hidden hover:border-blue-500/50 hover:-translate-y-2 transition-all duration-500 flex flex-col">
 
+        <div class="relative overflow-hidden">
           <img src="./uploads/b1bfe096-ccc3-4a52-be38-79b27625164f.png"
-            class="w-full h-56 object-cover group-hover:scale-110 transition duration-500" />
+            class="w-full h-56 md:h-64 object-cover group-hover:scale-110 transition duration-700">
 
           <video
-            class="absolute top-0 left-0 w-full h-56 object-cover opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
-            muted loop autoplay>
+            class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition duration-500"
+            autoplay muted loop>
             <source src="./uploads/chrome_UhCAVUtSZZ.mp4" type="video/mp4">
           </video>
 
-          <div class="p-6">
-            <h3 class="text-xl font-semibold group-hover:text-blue-400 transition">
-              E-Commerce Store & Admin Portal
-            </h3>
-            <p class="text-gray-400 text-sm mt-2">
-              A full-stack eCommerce web application built with Next.js, Tailwind CSS, JavaScript, and MySQL. Features
-              include user authentication, product management, shopping cart, secure checkout, order tracking,
-              responsive design, and an admin dashboard for efficient store management
-            </p>
-            <!-- 🔥 LIVE DEMO BUTTON -->
-            <a href="https://luxecommerce-149951309926.us-central1.run.app" target="_blank"
-              class="inline-block mt-3 text-sm text-blue-400 hover:underline inline-flex items-center gap-2">
-              <i class="fa-solid fa-link"></i> Live Demo
-            </a>
-            <div class="mt-4 text-xs text-blue-400 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-              Click to view demo →
-            </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+        </div>
+
+        <div class="p-6 flex flex-col flex-grow">
+
+          <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition">
+            E-Commerce Store & Admin Portal
+          </h3>
+
+          <div class="flex flex-wrap gap-2 mt-4 mb-4">
+            <span class="px-3 py-1 text-xs rounded-full bg-blue-500/20 text-blue-400">Node.js</span>
+                 <span class="px-3 py-1 text-xs rounded-full bg-blue-500/20 text-blue-400">Nextjs</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-green-500/20 text-green-400">MySQL</span>
+            <span class="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-400">Tailwind</span>
+          </div>
+
+          <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+            Full-stack online store solution with product
+            management, order tracking, authentication,
+            and business analytics dashboard.
+          </p>
+
+          <div class="mt-6 flex justify-between items-center">
+            <button class="text-blue-400 font-medium hover:text-blue-300 transition">
+              View Demo →
+            </button>
+
+            <span class="text-xs text-gray-500">
+              Admin Portal
+            </span>
           </div>
 
         </div>
-
       </div>
 
     </div>
-  </section>
+
+  </div>
+</section>
 
   <!-- ADD PROJECT MODAL -->
   <div id="addProjectModal"
@@ -771,7 +947,7 @@ bg-clip-text text-transparent drop-shadow-lg">
 
         <iframe
   id="modalIframe"
-  class="w-full h-[450px] rounded-2xl mb-6"
+  class="w-full h-[280px] md:h-[450px] rounded-2xl mb-6"
   src=""
   title="YouTube video"
   frameborder="0"
@@ -795,12 +971,12 @@ bg-clip-text text-transparent drop-shadow-lg">
   </div>
 
   <!-- CONTACT -->
-  <section id="contact" class="py-32 px-6 bg-gradient-to-br from-gray-950 via-gray-900 to-black">
+  <section id="contact" class="py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-950 via-gray-900 to-black">
 
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Title -->
-      <h2 class="text-5xl font-extrabold text-center tracking-tight
+      <h2 class="text-2xl md:text-5xl font-extrabold text-center tracking-tight
 bg-gradient-to-r from-white via-cyan-300 to-blue-500 
 bg-clip-text text-transparent drop-shadow-lg">
         GET IN TOUCH
@@ -864,13 +1040,13 @@ bg-clip-text text-transparent drop-shadow-lg">
 
   <!-- FOOTER -->
   <footer class="text-center py-8 text-gray-500 border-t border-gray-800/50 bg-black/50 backdrop-blur-sm">
-    <div class="max-w-6xl mx-auto px-6">
-      <p class="text-lg">© 2026 DevPortfolio. Built with ❤️ using Next.js & Tailwind CSS</p>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-lg">© 2026 DevPortfolio. All Rights Reserved.</p>
       <div class="mt-4 flex justify-center space-x-6 text-xl">
-        <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors"><i
+        <a href="https://www.linkedin.com/in/aftab-ahmed-755292304/" class="text-blue-400 hover:text-blue-300 transition-colors"><i
             class="fa-brands fa-linkedin"></i></a>
-        <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors"><i class="fa-brands fa-github"></i></a>
-        <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://github.com/AftabAhmed4" class="text-blue-400 hover:text-blue-300 transition-colors"><i class="fa-brands fa-github"></i></a>
+     
       </div>
     </div>
   </footer>
